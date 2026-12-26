@@ -49,6 +49,12 @@
 
     a { color: var(--green-deep); }
 
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
     .container {
       width: 100%;
       max-width: var(--max-w);
@@ -82,9 +88,7 @@
       white-space: nowrap;
     }
 
-    .brand span {
-      color: var(--gold);
-    }
+    .brand span { color: var(--gold); }
 
     nav.nav-links {
       display: flex;
@@ -102,7 +106,7 @@
     }
 
     nav.nav-links a:hover,
-    nav.nav-links a:focus-visible {
+    nav.nav-links a[aria-current="true"] {
       color: var(--green-deep);
     }
 
@@ -186,12 +190,7 @@
       border: 2px solid var(--gold-light);
       border-radius: var(--radius);
       aspect-ratio: 4 / 5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
+      overflow: hidden;
       box-shadow: var(--shadow);
       position: relative;
     }
@@ -203,11 +202,7 @@
       border: 1px dashed rgba(182, 146, 59, 0.55);
       border-radius: 8px;
       pointer-events: none;
-    }
-
-    .photo-box {
-      overflow: hidden;
-      padding: 0;
+      z-index: 2;
     }
 
     .photo-img {
@@ -217,19 +212,19 @@
       object-position: center top;
       display: block;
     }
-    
-    .photo-initials {
+
+    .photo-fallback {
+      display: none;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.25rem;
       color: var(--green-deep);
-      margin-bottom: 8px;
     }
 
-    .photo-label {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      max-width: 20ch;
-    }
+    .photo-box.is-fallback .photo-img { display: none; }
+    .photo-box.is-fallback .photo-fallback { display: flex; }
 
     /* Key Numbers */
     .metrics {
@@ -271,13 +266,9 @@
       border-bottom: 1px solid var(--border);
     }
 
-    section.band:last-of-type {
-      border-bottom: none;
-    }
+    section.band:last-of-type { border-bottom: none; }
 
-    .section-header {
-      margin-bottom: 32px;
-    }
+    .section-header { margin-bottom: 32px; }
 
     .section-header h2 {
       font-size: clamp(1.65rem, 3vw, 2.25rem);
@@ -324,9 +315,7 @@
       font-size: 0.92rem;
     }
 
-    .meta-list li:last-child {
-      border-bottom: none;
-    }
+    .meta-list li:last-child { border-bottom: none; }
 
     .meta-key {
       font-weight: 600;
@@ -368,9 +357,7 @@
       font-size: 0.94rem;
     }
 
-    .skill-card li {
-      margin-bottom: 6px;
-    }
+    .skill-card li { margin-bottom: 6px; }
 
     .tools-panel {
       background: var(--bg-surface);
@@ -464,9 +451,7 @@
       font-size: 0.95rem;
     }
 
-    .timeline-item li {
-      margin-bottom: 8px;
-    }
+    .timeline-item li { margin-bottom: 8px; }
 
     /* Selected Work */
     .work-grid {
@@ -532,7 +517,8 @@
       max-width: 56ch;
     }
 
-    .contact-grid {
+    .contact-address {
+      font-style: normal;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
@@ -555,16 +541,16 @@
       margin-bottom: 6px;
     }
 
-    .contact-box a {
+    .contact-box a,
+    .contact-box .muted-link {
       color: var(--bg-ivory);
       text-decoration: none;
       font-weight: 500;
       word-break: break-word;
     }
 
-    .contact-box a:hover {
-      text-decoration: underline;
-    }
+    .contact-box a:hover { text-decoration: underline; }
+    .contact-box .muted-link { color: rgba(250, 248, 243, 0.75); }
 
     .footer-bottom {
       border-top: 1px solid rgba(250, 248, 243, 0.16);
@@ -577,38 +563,23 @@
       color: rgba(250, 248, 243, 0.72);
     }
 
-    .edit-flag {
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    /* Responsive */
     @media (max-width: 900px) {
       .hero-grid,
       .about-grid,
-      .work-grid {
-        grid-template-columns: 1fr;
-      }
+      .work-grid { grid-template-columns: 1fr; }
 
       .photo-box {
         max-width: 320px;
         margin: 0 auto;
       }
 
-      .metrics-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
       .skills-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
+      .contact-address { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
-      .nav-toggle {
-        display: inline-block;
-      }
+      .nav-toggle { display: inline-block; }
 
       nav.nav-links {
         display: none;
@@ -624,13 +595,8 @@
         gap: 14px;
       }
 
-      nav.nav-links.open {
-        display: flex;
-      }
-
-      .metrics-grid {
-        grid-template-columns: 1fr;
-      }
+      nav.nav-links.open { display: flex; }
+      .metrics-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -650,7 +616,6 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -662,13 +627,13 @@
           </p>
           <a href="#contact" class="btn-primary">Get in touch</a>
         </div>
-        <div class="photo-box">
-         <img src="portrait.jpg" alt="Portrait of Shameem TV" class="photo-img" />
+        <div class="photo-box" id="portrait-box">
+          <img src="portrait.jpg" alt="Portrait of Shameem TV" class="photo-img" onerror="document.getElementById('portrait-box').classList.add('is-fallback')" />
+          <div class="photo-fallback" aria-hidden="true">STV</div>
         </div>
       </div>
     </section>
 
-    <!-- Key Numbers -->
     <section class="metrics" aria-label="Key numbers">
       <div class="container metrics-grid">
         <div class="metric-card">
@@ -690,7 +655,6 @@
       </div>
     </section>
 
-    <!-- About -->
     <section id="about" class="band">
       <div class="container">
         <div class="section-header">
@@ -732,7 +696,6 @@
       </div>
     </section>
 
-    <!-- What I Do -->
     <section id="capabilities" class="band">
       <div class="container">
         <div class="section-header">
@@ -793,7 +756,6 @@
       </div>
     </section>
 
-    <!-- Experience Timeline -->
     <section id="experience" class="band">
       <div class="container">
         <div class="section-header">
@@ -819,7 +781,6 @@
       </div>
     </section>
 
-    <!-- Selected Work (3 anonymised examples grounded strictly in CV) -->
     <section id="work" class="band">
       <div class="container">
         <div class="section-header">
@@ -864,14 +825,13 @@
     </section>
   </main>
 
-  <!-- Contact Footer -->
   <footer id="contact" class="site-footer">
     <div class="container">
       <h2>Get in touch</h2>
       <p class="footer-sub">
         Available for conversations around healthcare quality assurance, claims integrity, and CPC-aligned roles.
       </p>
-      <div class="contact-grid">
+      <address class="contact-address">
         <div class="contact-box">
           <span>Email</span>
           <a href="mailto:shameemthottupadath@gmail.com">shameemthottupadath@gmail.com</a>
@@ -882,31 +842,39 @@
         </div>
         <div class="contact-box">
           <span>LinkedIn</span>
-          <a href="#contact">LinkedIn Profile <span class="edit-flag">[edit]</span></a>
+          <span class="muted-link">Add profile URL before publishing</span>
         </div>
-      </div>
+      </address>
       <div class="footer-bottom">
         <span>SHAMEEM TV · Senior QA Analyst (CPC)</span>
-        <span>LinkedIn URL <span class="edit-flag">[edit]</span> · Portrait <span class="edit-flag">[edit]</span></span>
+        <span>Hyderabad, India</span>
       </div>
     </div>
   </footer>
 
   <script>
-    function toggleNav() {
+    function setNavState(open) {
       const nav = document.getElementById('primary-nav');
       const btn = document.querySelector('.nav-toggle');
-      const isOpen = nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    function toggleNav() {
+      const nav = document.getElementById('primary-nav');
+      setNavState(!nav.classList.contains('open'));
     }
 
     document.querySelectorAll('#primary-nav a').forEach((link) => {
       link.addEventListener('click', () => {
-        const nav = document.getElementById('primary-nav');
-        const btn = document.querySelector('.nav-toggle');
-        nav.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
+        setNavState(false);
+        document.querySelectorAll('#primary-nav a').forEach((el) => el.removeAttribute('aria-current'));
+        link.setAttribute('aria-current', 'true');
       });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setNavState(false);
     });
   </script>
 </body>
