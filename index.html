@@ -263,7 +263,14 @@
       color: var(--text-muted);
       font-size: 1rem;
       max-width: 60ch;
-      margin: 0 0 30px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
     }
 
     .btn-primary {
@@ -284,6 +291,26 @@
     .btn-primary:hover {
       transform: translateY(-2px);
       box-shadow: 0 14px 32px rgba(229, 184, 105, 0.38);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(92, 200, 184, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(92, 200, 184, 0.35);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
     }
 
     .photo-box {
@@ -419,6 +446,15 @@
     .about-card h3 { font-size: 1.2rem; margin-bottom: 14px; color: var(--accent-gold); }
     .about-card p { color: var(--text-main); }
 
+    .strengths-list {
+      margin: 18px 0 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .strengths-list li { margin-bottom: 6px; }
+
     .meta-list {
       list-style: none;
       margin: 0;
@@ -433,6 +469,13 @@
     }
 
     .meta-list li:last-child { border-bottom: none; }
+
+    .meta-sub {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
     .meta-key {
       font-weight: 600;
@@ -502,6 +545,9 @@
       position: relative;
       padding-left: 28px;
       border-left: 2px solid var(--accent-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
     .timeline-item {
@@ -561,7 +607,7 @@
     /* Selected Work */
     .work-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 22px;
     }
 
@@ -626,7 +672,7 @@
     .footer-sub {
       color: var(--text-muted);
       margin: 0 0 28px;
-      max-width: 56ch;
+      max-width: 58ch;
     }
 
     .contact-address {
@@ -656,7 +702,9 @@
       margin-bottom: 6px;
     }
 
-    .contact-box a {
+    .contact-box a,
+    .contact-box p {
+      margin: 0;
       color: var(--text-main);
       text-decoration: none;
       font-weight: 500;
@@ -728,7 +776,7 @@
       .hero::before,
       .hero::after { animation: none; display: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .metric-card, .work-card, .skill-card, .photo-box, .btn-primary { transition: none; }
+      .metric-card, .work-card, .skill-card, .photo-box, .btn-primary, .btn-secondary { transition: none; }
     }
   </style>
 </head>
@@ -759,9 +807,12 @@
           <h1>SHAMEEM TV</h1>
           <p class="hero-title">Senior QA Analyst &amp; Healthcare Claims Integrity Specialist</p>
           <p class="hero-intro">
-            Detail-oriented CPC-certified Professional Coder and Senior QA Analyst with 4 years and 3 months of experience in healthcare quality assurance and claims integrity, focused on requirement coverage, defect-free business rules, and policy compliance.
+            Detail-oriented and AAPC-certified Professional Coder (CPC) and Senior QA Analyst with 4 years and 3 months of proven experience in healthcare quality assurance, claims integrity, and US healthcare revenue cycle workflows.
           </p>
-          <a href="#contact" class="btn-primary">Get in touch <span aria-hidden="true">→</span></a>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Get in touch <span aria-hidden="true">→</span></a>
+            <a href="#experience" class="btn-secondary">View experience</a>
+          </div>
         </div>
         <div class="photo-box tilt-card reveal is-visible" id="portrait-box" style="--delay:120ms">
           <img src="portrait.jpg" alt="Portrait of Shameem TV" class="photo-img" onerror="document.getElementById('portrait-box').classList.add('is-fallback')" />
@@ -801,11 +852,16 @@
           <div class="about-card reveal">
             <h3>Professional Profile</h3>
             <p>
-              Adept at evaluating complex healthcare industry updates, translating client requirements into defect-free business rules, and conducting comprehensive end-to-end quality assessments. Proactive problem-solver dedicated to ensuring policy compliance, optimizing workflows, and driving organizational growth through up-to-date industry knowledge.
+              Detail-oriented and AAPC-certified Professional Coder (CPC) and Senior QA Analyst with 4 years and 3 months of proven experience in healthcare quality assurance and claims integrity. Adept at evaluating complex healthcare industry updates, translating client requirements into defect-free business rules, and conducting comprehensive end-to-end quality assessments.
             </p>
-            <p style="margin-bottom:0; color:var(--text-muted);">
-              Known for strong communication skills, leadership and teamwork qualities, punctuality, accountability, and dedicated task management.
+            <p style="color:var(--text-muted);">
+              A proactive problem-solver dedicated to ensuring policy compliance, optimizing workflows, and driving organizational growth through up-to-date industry knowledge.
             </p>
+            <ul class="strengths-list">
+              <li>Excellent communication skills and confident personality</li>
+              <li>Strong leadership, teamwork, punctuality, and accountability</li>
+              <li>Dedicated task management across QA and RCM operations</li>
+            </ul>
           </div>
           <div class="about-card reveal" style="--delay:100ms">
             <h3>Credentials &amp; Background</h3>
@@ -816,19 +872,28 @@
               </li>
               <li>
                 <span class="meta-key">Education</span>
-                  Bachelor in Commerce (Computer Application), Rabindranath Tagore University (RNTU)
+                Bachelor in Commerce (Computer Application)
+                <span class="meta-sub">Rabindranath Tagore University (RNTU)</span>
               </li>
-              <li>Medical Coding and Billing, Cardea Healthcare Solutions (AAPC)</li>
-              <li>Medical Records Technician, MES under DDU-GKY</li>
-              <li>Higher Secondary, DHOHSS Pookkarathara</li>
-              
+              <li>
+                Medical Coding and Billing
+                <span class="meta-sub">Cardea Healthcare Solutions (AAPC) · Perinthalmanna, Malappuram, Kerala, India</span>
+              </li>
+              <li>
+                Medical Records Technician
+                <span class="meta-sub">MES under Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY) · Thiruvithamcode, Kanyakumari Dist, Tamil Nadu</span>
+              </li>
+              <li>
+                Higher Secondary (Commerce Computer Application)
+                <span class="meta-sub">DHOHSS Pookkarathara</span>
+              </li>
               <li>
                 <span class="meta-key">Languages</span>
                 English, Malayalam
               </li>
               <li>
-                <span class="meta-key">Current Role Location</span>
-                Hyderabad, India
+                <span class="meta-key">Base / Current Role</span>
+                Malappuram, Kerala 679585 · Hyderabad, India (Current Role)
               </li>
             </ul>
           </div>
@@ -890,6 +955,7 @@
             <span class="chip">RMR</span>
             <span class="chip">ECL</span>
             <span class="chip">Advanced MS Excel</span>
+            <span class="chip">MS Office Suite</span>
             <span class="chip">Power BI (Foundational)</span>
           </div>
         </div>
@@ -917,6 +983,19 @@
               <li>Mentor new hires and junior QA resources on domain workflows, client specifications, and internal testing applications.</li>
             </ul>
           </article>
+
+          <article class="timeline-item reveal" style="--delay:90ms">
+            <div class="timeline-meta">
+              <div class="timeline-role">Process Associate (AR Calling — US Healthcare RCM)</div>
+              <div class="timeline-period">April 2021 – July 2021</div>
+            </div>
+            <div class="timeline-org">Capminds · Chennai, India</div>
+            <ul>
+              <li>Executed outbound US payer calls and portal checks across commercial, Medicare, and Medicaid payers to track claim status, aging queues, and pending adjudication.</li>
+              <li>Analyzed EOBs, ERAs, and denial reason codes (CO/PR/OA); prepared claims for re-billing, corrected modifiers or coding mismatches, or routed appeals.</li>
+              <li>Documented call reference numbers, payer representatives, and resolution notes in the practice management/EHR system to prevent timely-filing write-offs.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -933,24 +1012,24 @@
               <div class="work-tag">· Policy QA</div>
               <h3>Payment Policy Revision Validation</h3>
               <p>
-                Assessed healthcare industry updates, payment policy revisions, and ad-hoc requests to verify requirement coverage, coding alignment, and compliance prior to release.
+                Assessed healthcare industry updates, payment policy revisions, and ad-hoc client requests to verify requirement coverage, coding alignment, and compliance prior to release.
               </p>
             </div>
             <div class="work-meta">Scope: QA/QC, CPM Escalation, Policy Compliance</div>
           </article>
 
-          <article class="work-card tilt-card reveal" style="--delay:90ms">
+          <article class="work-card tilt-card reveal" style="--delay:80ms">
             <div>
               <div class="work-tag">· End-to-End QA</div>
               <h3>Cross-Platform Claims Integrity Testing</h3>
               <p>
-                Executed end-to-end quality validation across internal platforms—including CPD, JBPM, RMI, RMW, BO, RMR, and ECL—paired with root cause analysis to reduce defect recurrence.
+                Executed end-to-end quality validation across CPD, JBPM, RMI, RMW, BO, RMR, and ECL, paired with root cause analysis (RCA) to reduce defect recurrence.
               </p>
             </div>
             <div class="work-meta">Scope: STLC, RCA, Defect Tracking</div>
           </article>
 
-          <article class="work-card tilt-card reveal" style="--delay:180ms">
+          <article class="work-card tilt-card reveal" style="--delay:160ms">
             <div>
               <div class="work-tag">· Enablement</div>
               <h3>QA Onboarding &amp; Workflow Mentorship</h3>
@@ -958,7 +1037,18 @@
                 Guided new hires and junior QA team members through healthcare domain workflows, client specifications, and internal testing applications to support consistent quality execution.
               </p>
             </div>
-            <div class="work-meta">Scope: Mentorship, Documentation, Team Readiness</div>
+            <div class="work-meta">Scope: Mentorship, Client Specs, Team Readiness</div>
+          </article>
+
+          <article class="work-card tilt-card reveal" style="--delay:240ms">
+            <div>
+              <div class="work-tag">· US Healthcare RCM</div>
+              <h3>AR Follow-Up, Denial Analysis &amp; Appeal Routing</h3>
+              <p>
+                Tracked commercial, Medicare, and Medicaid claims across aging queues, interpreted EOB/ERA denial codes (CO/PR/OA), resolved modifier/coding mismatches, and logged EHR audit trails to prevent timely-filing write-offs.
+              </p>
+            </div>
+            <div class="work-meta">Scope: AR Calling, Denial Management, EHR Documentation</div>
           </article>
         </div>
       </div>
@@ -969,7 +1059,7 @@
     <div class="container">
       <h2>Get in touch</h2>
       <p class="footer-sub">
-        Available for conversations around healthcare quality assurance, claims integrity, and CPC-aligned roles.
+        Available for conversations around healthcare quality assurance, claims integrity, US RCM operations, and CPC-aligned roles.
       </p>
       <address class="contact-address">
         <div class="contact-box">
@@ -988,7 +1078,7 @@
       <div class="footer-bottom">
         <span>SHAMEEM TV · Senior QA Analyst (CPC)</span>
         <span>
-          <a href="https://www.linkedin.com/in/shameem-t-v-7a1131211" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Hyderabad, India
+          <a href="https://www.linkedin.com/in/shameem-t-v-7a1131211" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </span>
       </div>
     </div>
