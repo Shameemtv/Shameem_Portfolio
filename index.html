@@ -656,8 +656,7 @@
       margin-bottom: 6px;
     }
 
-    .contact-box a,
-    .contact-box .muted-link {
+    .contact-box a {
       color: var(--text-main);
       text-decoration: none;
       font-weight: 500;
@@ -665,7 +664,6 @@
     }
 
     .contact-box a:hover { text-decoration: underline; }
-    .contact-box .muted-link { color: var(--text-muted); }
 
     .footer-bottom {
       border-top: 1px solid var(--border);
@@ -676,6 +674,16 @@
       gap: 12px;
       font-size: 0.84rem;
       color: var(--text-muted);
+    }
+
+    .footer-bottom a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--accent-gold);
+      text-decoration: underline;
     }
 
     @media (max-width: 900px) {
@@ -738,6 +746,7 @@
         <a href="#experience">Experience</a>
         <a href="#work">Selected Work</a>
         <a href="#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/shameem-t-v-7a1131211" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </nav>
     </div>
   </header>
@@ -969,12 +978,14 @@
         </div>
         <div class="contact-box">
           <span>LinkedIn</span>
-          <span class="muted-link">https://www.linkedin.com/in/shameem-t-v-7a1131211</span>
+          <a href="https://www.linkedin.com/in/shameem-t-v-7a1131211" target="_blank" rel="noopener noreferrer">linkedin.com/in/shameem-t-v-7a1131211</a>
         </div>
       </address>
       <div class="footer-bottom">
         <span>SHAMEEM TV · Senior QA Analyst (CPC)</span>
-        <span>Hyderabad, India</span>
+        <span>
+          <a href="https://www.linkedin.com/in/shameem-t-v-7a1131211" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Hyderabad, India
+        </span>
       </div>
     </div>
   </footer>
@@ -994,10 +1005,10 @@
       setNavState(!nav.classList.contains('open'));
     }
 
-    document.querySelectorAll('#primary-nav a').forEach((link) => {
+    document.querySelectorAll('#primary-nav a[href^="#"]').forEach((link) => {
       link.addEventListener('click', () => {
         setNavState(false);
-        document.querySelectorAll('#primary-nav a').forEach((el) => el.removeAttribute('aria-current'));
+        document.querySelectorAll('#primary-nav a[href^="#"]').forEach((el) => el.removeAttribute('aria-current'));
         link.setAttribute('aria-current', 'true');
       });
     });
